@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === 'user1' && password === 'pass1') {
+                window.location.href = 'home.html';
+            } else {
+                document.getElementById('error').textContent = 'Identifiants invalides';
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Connexion</h1>
+    <form id="loginForm" onsubmit="submitForm(event)">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" name="username" type="text" />
+        <br />
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" />
+        <br />
+        <button id="loginButton" type="submit">Connexion</button>
+    </form>
+    <p id="error" style="color:red"></p>
+</body>
+
+</html>
